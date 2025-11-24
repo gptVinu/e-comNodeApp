@@ -1,0 +1,100 @@
+<!-- filepath: c:\Users\vinyak\Tutorials_New\Node JS\My Shop(Mongoos)\views\MyShop\checkout.ejs -->
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/shop.css">
+    <link rel="stylesheet" href="/CSS/cart.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <div class="cart-header">
+            <h1 class="page-title">Checkout</h1>
+            <span class="cart-count"><%= products.length %> item(s)</span>
+        </div>
+        
+        <div class="cart-container">
+            <% if (products.length > 0) { %>
+                <div class="cart-items">
+                    <h3 style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e0e0e0;">Order Items</h3>
+                    <% products.forEach(p => {  %>
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <h3 class="item-name"><%= p.productId.name %> - ₹<%= p.productId.price %></h3>
+                                <div class="item-details">
+                                    <span class="quantity">Quantity: <strong><%= p.quantity%></strong></span>
+                                </div>
+                            </div>
+                            <div class="item-price">
+                                <strong>₹<%= p.productId.price * p.quantity %></strong>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Total Items:</span>
+                            <span><%= products.reduce((total, p) => total + (p.quantity), 0) %></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>₹<%= products.reduce((total, p) => total + (p.productId.price * p.quantity), 0) %></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="summary-row">
+                            <span><strong>Total:</strong></span>
+                            <span><strong>₹<%= (products.reduce((total, p) => total + (p.productId.price * p.quantity), 0)).toFixed(2) %></strong></span>
+                        </div>
+                        <div class="cart-actions">
+                            <form id="checkout-form" action="/checkout" method="post">
+                                <div style="margin-bottom: 1rem;">
+                                    <label>
+                                        <input type="radio" name="paymentMethod" value="cash" checked>
+                                        Cash on Delivery
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <input type="radio" name="paymentMethod" value="card">
+                                        Credit/Debit Card
+                                    </label>
+                                </div>
+                                <button id="order-btn" class="checkout-btn" style="background-color: #27ae60;">
+                                    Place Order
+                                </button>
+                                <button class="checkout-btn" type="button" style="background-color: #e41a1a; margin-top: 5px;" onclick="window.history.back();">&#8592; Back</button>
+                                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                            </form>
+                            <script src="https://js.stripe.com/v3/"></script>
+                            <script>
+                                var stripe = Stripe('pk_test_51SGv4ZJh4Fso3eIVVzWn5ZmdB3x0RP4anc1JbUCIG0zep7ZLwBp7PnxQA09OrO5HXIueM4fiUYc8Mh7EN5rOX6ui007lIlUKR6');
+                                var checkoutForm = document.getElementById('checkout-form');
+                                checkoutForm.addEventListener('submit', function(event) {
+                                    var paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+                                    if (paymentMethod === 'card') {
+                                        event.preventDefault(); // Prevent form submission
+                                        stripe.redirectToCheckout({
+                                            sessionId: '<%= sessionId %>'
+                                        });
+                                    }
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>You need to add items to your cart before checkout.</p>
+                    <a href="/products" class="shop-now-btn">Start Shopping</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+<%- include('../layouts/end.ejs') %>

@@ -1,0 +1,48 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/products.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <h1 class="page-title">Update Your Products Here</h1>
+        <div class="products-container">
+            <% if(products.length > 0) { %>
+                <div class="products-grid">
+                    <% products.forEach(product => { %>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="/<%= product.imageUrl %>" alt="<%= product.name %>" class="product-img">
+                            </div>
+                            <div class="product-details">
+                                <h3 class="product-name"><%= product.name %></h3>
+                                <p class="product-price">₹ <%= product.price %></p>
+                                <p class="product-description"><%= product.description %></p>
+                            </div>
+                            <div class="product-actions">
+                                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                                <a href="/admin/edit-product/<%= product._id %>?edit=true" class="btn btn-primary">Edit</a>
+                                <!-- <form action="/admin/delete-products" method="post">
+                                    <input type="hidden" value="<%= product._id%>" name="productId">
+                                    <button class="btn btn-secondary">Delete</button>
+                                    <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                                </form> -->
+                                <form class="delete-form" style="display:inline;">
+                                    <input type="hidden" name="productId" value="<%= product._id %>">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <button class="btn btn-secondary" type="button" onclick="deleteProduct(this)">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <p class="products-message">No products available. Add some products to see them here!</p>
+            <% } %>
+        </div>
+    </section>
+
+<%- include('../layouts/end.ejs') %>
+<script src="/js/admin.js"></script>
+

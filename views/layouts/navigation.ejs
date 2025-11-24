@@ -1,0 +1,38 @@
+<header class="header">
+        <ul class="nav-list">
+            <li>
+                <a href="/" class="nav-link <%= currentPage==='shopPage'?'active':'' %>">Shop</a>
+            </li>
+            <li>
+                <a href="/products" class="nav-link <%= currentPage==='productsPage'?'active':'' %>">Products</a>
+            </li>
+            <% if (isAuthenticated) { %>
+                <li>
+                    <a href="/cart" class="nav-link <%= currentPage==='cartPage'?'active':'' %>">Cart</a>
+                </li>
+                <li>
+                    <a href="/orders" class="nav-link <%= currentPage==='orderPage'?'active':'' %>">Orders</a>
+                </li>
+                <li>
+                    <a href="/admin/add-products" class="nav-link <%= currentPage==='admin/addProductsPage'?'active':'' %>">Add Product</a>
+                </li>
+                <li>
+                    <a href="/admin/products" class="nav-link <%= currentPage==='admin/updateProductPage'?'active':'' %>">Admin Products</a>
+                </li>
+            <% } %>
+        </ul>
+        <ul class="nav-list">
+            <% if(!isAuthenticated) { %>
+                <li>
+                    <a href="/admin/login" class="nav-link <%= currentPage==='loginPage'?'active':'' %>">Login</a>
+                </li>
+            <% } else { %>
+                <li>
+                    <form action="/admin/logout" method="post">
+                        <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="logout-button">LogOut</button>
+                    </form>
+                </li>
+            <% } %>
+        </ul>
+    </header>

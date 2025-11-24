@@ -1,0 +1,41 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/product-detail.css">
+    <link rel="stylesheet" href="/CSS/cart.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <div class="cart-header">
+            <h1 class="page-title">Product Details : <%= product.name %></h1>
+        </div>
+        <div class="product-detail-container">
+            <div class="product-detail-card">
+                <div class="product-image-section">
+                    <img src="/<%= product.imageUrl %>" alt="<%= product.name %>" class="product-detail-img">
+                </div>
+                
+                <div class="product-info-section">
+                    <h1 class="product-detail-name"><%= product.name %></h1>
+                    
+                    <div class="product-price-section">
+                        <span class="product-detail-price">₹<%= product.price %></span>
+                    </div>
+                    
+                    <div class="product-description-section">
+                        <h3 class="description-title">Product Description</h3>
+                        <p class="product-detail-description"><%= product.description %></p>
+                    </div>
+                    
+                    <div class="product-actions-section">
+                        <button onclick="history.back()" class="btn btn-back">
+                            <span>← Back</span>
+                        </button>
+                        <%- include('../layouts/add-to-cart.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<%- include('../layouts/end.ejs') %>

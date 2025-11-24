@@ -1,0 +1,61 @@
+<!-- Side Nav Toggle Button (visible on mobile only) -->
+<button id="sideNavToggle" class="side-nav-toggle" aria-label="Open navigation">
+    &#9776;
+</button>
+<!-- Side Navigation Bar (mobile only) -->
+<nav id="sideNavBar" class="side-nav-bar">
+    <button id="sideNavClose" class="side-nav-close" aria-label="Close navigation">&times;</button>
+    <ul class="side-nav-list">
+        <li><a href="/">Shop</a></li>
+        <li><a href="/products">Products</a></li>
+        <% if(isAuthenticated) { %>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/orders">Orders</a></li>
+            <li><a href="/admin/add-products">Add Products</a></li>
+            <li><a href="/admin/products">Update Products</a></li>
+        <% } %>
+        <% if(!isAuthenticated) { %>
+            <li>
+                <a href="/admin/login">Login</a>
+            </li>
+        <% } else { %>
+            <li>
+                <form action="/admin/logout" method="post">
+                    <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit">LogOut</button>
+                </form>
+            </li>
+        <% } %>
+    </ul>
+</nav>
+<script>
+    // Toggle side nav bar
+    document.addEventListener('DOMContentLoaded', function() {
+        var sideNavBar = document.getElementById('sideNavBar');
+        var sideNavToggle = document.getElementById('sideNavToggle');
+        var sideNavClose = document.getElementById('sideNavClose');
+        sideNavToggle.onclick = function() {
+            sideNavBar.classList.add('open');
+        };
+        sideNavClose.onclick = function() {
+            sideNavBar.classList.remove('open');
+        };
+        // Optional: close sidebar when clicking outside
+        window.onclick = function(event) {
+            if (event.target === sideNavBar) {
+                sideNavBar.classList.remove('open');
+            }
+        };
+    });
+    // Not part of CSS, just usage example
+    const toggleBtn = document.querySelector('.side-nav-toggle');
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > lastScrollY) {
+            toggleBtn.classList.add('hide-toggle'); // Hide on scroll up
+        } else {
+            toggleBtn.classList.remove('hide-toggle'); // Show on scroll down
+        }
+        lastScrollY = window.scrollY;
+    });
+</script>

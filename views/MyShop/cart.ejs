@@ -1,0 +1,74 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/shop.css">
+    <link rel="stylesheet" href="/CSS/cart.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <div class="cart-header">
+            <h1 class="page-title">Shopping Cart</h1>
+            <span class="cart-count"><%= products.length %> item(s)</span>
+        </div>
+        
+        <div class="cart-container">
+            <% if (products.length > 0) { %>
+                <div class="cart-items">
+                    <% products.forEach(p => {  %>
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <h3 class="item-name"><%= p.productId.name %>{<%= p.productId.price %>}</h3>
+                                <div class="item-details">
+                                    <span class="quantity">Quantity: <strong><%= p.quantity%></strong></span>
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <form action="/cart-delete-item" method="post" class="remove-form">
+                                    <input type="hidden" name="productId" value="<%= p.productId._id%>">
+                                    <button type="submit" class="remove-btn">
+                                        <span class="remove-icon">🗑️</span>
+                                        Remove
+                                    </button>
+                                    <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                                </form>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Total Items:</span>
+                            <span><%= products.reduce((total, p) => total + (p.quantity), 0) %></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Amount to Pay:</span>
+                            <span>₹<%= products.reduce((total, p) => total + (p.productId.price * p.quantity), 0) %></span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="continue-shopping-btn" onclick="window.location.href='/products'">
+                                Continue Shopping
+                            </button>
+                            <form action="/checkout" method="get">
+                                <button class="checkout-btn">
+                                    Proceed to Checkout
+                                </button>
+                                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added anything to your cart yet.</p>
+                    <a href="/products" class="shop-now-btn">Start Shopping</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+<%- include('../layouts/end.ejs') %>

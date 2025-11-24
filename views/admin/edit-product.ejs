@@ -1,0 +1,65 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/shop.css">
+    <link rel="stylesheet" href="/CSS/cart.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <div class="cart-header">
+            <h1 class="page-title">Welcome to my Shop</h1>
+        </div>
+        <div class="form-container">
+            <h3 class="form-title">
+                <% if(editing) { %>Edit Product<% } else {%>Add a product here<% }%>
+            </h3>
+            <form action="/admin/<% if(editing) { %>edit-product<% } else {%>add-products<% }%>" method="post" enctype="multipart/form-data" class="product-form">
+                
+                <% if(editing) { %>
+                    <input type="hidden" name="productId" value="<%= product._id %>">
+                <% } %>
+                <div class="input-group">
+                    <label for="productName" class="input-label">Product Name</label>
+                    <input type="text" name="productName" id="productName" class="input-field" placeholder="Enter product name" value="<% if(editing){ %><%=product.name%><% }%>" required>
+                </div>
+                
+                <!-- <div class="input-group">
+                    <label for="imageUrl" class="input-label">Image URL</label>
+                    <input type="url" name="imageUrl" id="imageUrl" class="input-field" placeholder="Enter image URL" value="<% if(editing){ %><%=product.imageUrl%><% }%>" required>
+                </div> -->
+                <!-- File Upload....-->
+                <!-- <div class="input-group">
+                    <label for="image" class="input-label">Image</label>
+                    <input type="file" name="image" id="image" class="input-field" value="<% if(editing){ %><%=product.imageUrl%><% }%>" required>
+                </div> -->
+                <!-- File Upload....-->
+                <div class="input-group">
+                    <label for="image" class="input-label">Image</label>
+                    <input type="file" name="image" id="image" class="input-field" <%= editing ? "" : "required" %>>
+                    <% if (editing && product && product.imageUrl) { %>
+                        <div>
+                            <small>Current file: <%= product.imageUrl.split(/[\\/]/).pop() %></small>
+                        </div>
+                    <% } %>
+                </div>
+                
+                <div class="input-group">
+                    <label for="price" class="input-label">Price</label>
+                    <input type="number" name="price" id="price" class="input-field" placeholder="Enter price" step="0.01" min="0" value="<% if(editing){ %><%=product.price%><% }%>"required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="description" class="input-label">Description</label>
+                    <textarea name="description" id="description" class="input-field textarea-field" placeholder="Enter product description" rows="4" required><% if(editing){ %><%=product.description%><% }%></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary"><% if(editing) { %>Update Product<% } else {%>Add product<% }%></button>
+                    <button type="reset" class="btn btn-secondary"><% if(editing) { %>Reset<% } else {%>Clear<% }%></button>
+                </div>
+                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+            </form>
+        </div>
+    </section>
+<%- include('../layouts/end.ejs') %>

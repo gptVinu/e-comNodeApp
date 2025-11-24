@@ -1,0 +1,40 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/shop.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+    <link rel="stylesheet" href="/CSS/loginPage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+
+    <% if (errorMessage && errorMessage.length > 0) { %>
+        <div class="signup-error-message">
+            <p><%= errorMessage %></p>
+        </div>
+    <% } %>
+
+    <section class="main-section login-section">
+        <div class="login-card">
+            <h1 class="login-title">New User - SignUp</h1>
+            <form action="/admin/signup" method="POST" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email" class="login-label">Email</label>
+                    <input type="email" id="email" name="email" class="login-input" autocomplete="username" value="<%= oldInput.email%>">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="login-label">Password</label>
+                    <input type="password" id="password" name="password" class="login-input" value="<%= oldInput.password%>" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword" class="login-label">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="login-input" value="<%= oldInput.confirmPassword%>" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-login">SignUp</button>
+                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                <button style="background-color: rgb(77, 118, 154);" type="reset" onclick="history.back()" class="btn btn-login">Cancel</button>
+            </form>
+            <span id="password-error" class="signup-password-error" style="color:red;"></span>
+        </div>
+    </section>
+    
+<%- include('../layouts/end.ejs') %>

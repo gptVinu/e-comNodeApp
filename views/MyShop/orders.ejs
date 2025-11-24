@@ -1,0 +1,55 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/shop.css">
+    <link rel="stylesheet" href="/CSS/cart.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <div class="cart-header">
+            <h1 class="page-title">My Orders</h1>
+            <span class="cart-count"><%= orders.length %> item(s)</span>
+        </div>
+        
+        <div class="cart-container">
+            <% if (orders.length>0) { %>
+                <div class="loaded-order">
+                    <ul class="orders-list">
+                        <% orders.forEach(order => { %>
+                        <li class="order-card">
+                            <div class="order-header">
+                                <div class="order-id">Order #<%= order._id %></div>
+                            </div>
+                            <div class="order-products">
+                                <% order.products.forEach(p =>{ %>
+                                    <span class="product-pill">
+                                        <%= p.product.name %> : (<%= p.quantity %>)
+                                    </span>
+                                <% }) %>
+                            </div>
+                            <form action="/orders/<%= order._id %>" method="get">
+                                <input type="hidden" name="invoice" value="<%= order._id %>">
+                                <button class="orderComplete-btn">Download Invoice</button>
+                                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                            </form>
+                            <form action="/delete-order" method="post">
+                                <input type="hidden" name="orderId" value="<%= order._id %>">
+                                <button class="orderComplete-btn">Order Completed</button>
+                                <input type='hidden' name="_csrf" value="<%= csrfToken %>">
+                            </form>
+                        </li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } else { %>
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">📦</div>
+                    <h3>No orders found</h3>
+                    <p>You haven't placed any orders yet.</p>
+                    <a href="/products" class="shop-now-btn">Start Shopping</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+<%- include('../layouts/end.ejs') %>

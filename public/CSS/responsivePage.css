@@ -1,0 +1,415 @@
+/* --- General Responsive Styles --- */
+@media (max-width: 1200px) {
+    .main-section,
+    .products-container,
+    .product-detail-container {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    .hero-content {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+    }
+    .hero-title {
+        font-size: 2.2rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 90px !important;
+    }
+    .header {
+        padding: 0 0 !important;
+    }
+    .main-section {
+        margin: 1rem auto !important;
+        padding: 0 0.5rem !important;
+    }
+    .page-title {
+        font-size: 1.7rem !important;
+        margin-bottom: 1.2rem !important;
+    }
+    .products-container,
+    .product-detail-container,
+    .form-container {
+        padding: 1rem !important;
+        border-radius: 8px !important;
+    }
+    .products-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    .product-card,
+    .order-card {
+        padding: 1rem !important;
+        border-radius: 8px !important;
+    }
+    .product-details,
+    .product-actions {
+        padding: 1rem !important;
+    }
+    .product-image-section {
+        padding: 1rem !important;
+    }
+    .product-detail-img {
+        height: 220px !important;
+    }
+    .product-info-section {
+        padding: 1rem !important;
+    }
+    .product-detail-name {
+        font-size: 1.2rem !important;
+    }
+    .product-detail-price {
+        font-size: 1.5rem !important;
+    }
+    .product-description-section {
+        margin-bottom: 1rem !important;
+    }
+    .product-actions-section,
+    .cart-actions {
+        flex-direction: column !important;
+        gap: 0.7rem !important;
+    }
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .checkout-btn,
+    .continue-shopping-btn,
+    .orderComplete-btn {
+        width: 100% !important;
+        min-width: unset !important;
+        padding: 0.7rem 1rem !important;
+        font-size: 1rem !important;
+    }
+    .cart-header {
+        flex-direction: column !important;
+        gap: 0.7rem !important;
+        text-align: center !important;
+    }
+    .cart-container {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    .cart-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.7rem !important;
+    }
+    .item-actions {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    .remove-btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+    .summary-card {
+        padding: 1rem !important;
+    }
+    .order-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+    .order-products {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+    .order-card form {
+        margin-top: 0.5rem !important;
+    }
+    .empty-cart,
+    .empty-cart-icon {
+        padding: 2rem 1rem !important;
+        font-size: 2rem !important;
+    }
+    .shop-now-btn {
+        padding: 0.7rem 1.2rem !important;
+        font-size: 1rem !important;
+    }
+    .form-title {
+        font-size: 1.2rem !important;
+        margin-bottom: 1rem !important;
+    }
+    .input-group {
+        gap: 0.3rem !important;
+    }
+    .input-field,
+    .textarea-field {
+        padding: 0.7rem !important;
+        font-size: 1rem !important;
+    }
+    .button-group {
+        flex-direction: column !important;
+        gap: 0.7rem !important;
+    }
+
+    /* Move toggle button to right side */
+    .side-nav-toggle {
+        top: 18px;
+        right: 18px;
+        left: auto;
+        position: fixed;
+        z-index: 1100;
+        background: #2c3e50 !important;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 2rem;
+        padding: 0.3rem 0.8rem;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        display: block;
+        transition: opacity 0.3s;
+    }
+    /* Utility class to hide toggle button (for JS to add/remove) */
+    .side-nav-toggle.hide-toggle {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.3s;
+    }
+
+    /* Enhanced side nav bar with hero-section theme */
+    .side-nav-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80vw;
+        max-width: 320px;
+        height: 100vh;
+        background: #2c3e50 !important;
+        color: #fff;
+        border-top-right-radius: 18px;
+        border-bottom-right-radius: 18px;
+        box-shadow: 2px 0 24px rgba(0,0,0,0.22);
+        padding-top: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .side-nav-bar.open {
+        transform: translateX(0);
+    }
+    .side-nav-close {
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+    }
+    .side-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .side-nav-list a {
+        color: #fff;
+        background: rgba(255,255,255,0.08);
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0.7rem 0rem;
+        border-radius: 8px;
+        transition: background 0.2s, color 0.2s;
+    }
+    .side-nav-list a:hover {
+        background: #fff;
+        color: #007bff;
+    }
+
+    /* Remove any unwanted space above hero-content */
+    .hero-content {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-list {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+        justify-content: flex-start !important;
+    }
+    .nav-link {
+        padding: 0.3rem 0.7rem !important;
+        font-size: 0.9rem !important;
+    }
+    .main-section,
+    .products-container,
+    .form-container,
+    .product-detail-container {
+        padding: 0.5rem !important;
+    }
+    .page-title {
+        font-size: 1.2rem !important;
+    }
+    .product-detail-img {
+        height: 140px !important;
+    }
+    .product-detail-name {
+        font-size: 1rem !important;
+    }
+    .product-detail-price {
+        font-size: 1.1rem !important;
+    }
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .checkout-btn,
+    .continue-shopping-btn,
+    .orderComplete-btn {
+        font-size: 0.95rem !important;
+        padding: 0.5rem 0.7rem !important;
+    }
+    .empty-cart,
+    .empty-cart-icon {
+        padding: 1rem 0.5rem !important;
+        font-size: 1.2rem !important;
+    }
+    .shop-now-btn {
+        padding: 0.5rem 0.8rem !important;
+        font-size: 0.95rem !important;
+    }
+    .form-title {
+        font-size: 1rem !important;
+    }
+    .input-label {
+        font-size: 0.9rem !important;
+    }
+    .input-field,
+    .textarea-field {
+        font-size: 0.95rem !important;
+        padding: 0.5rem !important;
+    }
+    .button-group {
+        gap: 0.5rem !important;
+    }
+    .order-id {
+        font-size: 1rem !important;
+    }
+    .product-pill {
+        font-size: 0.9rem !important;
+        padding: 0.2rem 0.7rem !important;
+    }
+    .product-qty {
+        font-size: 0.85rem !important;
+        padding: 0.1rem 0.5rem !important;
+    }
+}
+
+/* --- Utility: Hide scrollbars for mobile grids --- */
+@media (max-width: 480px) {
+    .products-grid,
+    .orders-list {
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+    }
+    .products-grid::-webkit-scrollbar,
+    .orders-list::-webkit-scrollbar {
+        display: none !important;
+    }
+}
+
+/* --- Mobile Side Nav Bar Styles --- */
+@media (max-width: 768px) {
+    .side-nav-toggle {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        right: auto;
+        z-index: 1100;
+        background: #0b3b6f;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 2rem;
+        padding: 0.3rem 0.8rem;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        display: block;
+    }
+    .side-nav-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80vw;
+        max-width: 320px;
+        height: 100vh;
+        background: #05468b;
+        color: #fff;
+        border-top-right-radius: 18px;
+        border-bottom-right-radius: 18px;
+        box-shadow: 2px 0 24px rgba(0,0,0,0.22);
+        padding-top: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1101;
+    }
+    .side-nav-bar.open {
+        transform: translateX(0);
+    }
+    .side-nav-close {
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+    }
+    .side-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .side-nav-list a {
+        color: #fff;
+        background: rgba(255,255,255,0.08);
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0.7rem 4.2rem; 
+        border-radius: 8px;
+        transition: background 0.2s, color 0.2s;
+    }
+    .side-nav-list a:hover {
+        background: #fff;
+        color: #007bff;
+    }
+}
+
+/* Hide desktop navigation on mobile */
+@media (max-width: 768px) {
+    .nav-list,
+    .nav-link {
+        display: none !important;
+    }
+}
+
+/* Hide side nav toggle and bar on desktop */
+@media (min-width: 769px) {
+    .side-nav-toggle,
+    .side-nav-bar {
+        display: none !important;
+    }
+}
+

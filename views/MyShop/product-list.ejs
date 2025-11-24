@@ -1,0 +1,38 @@
+<%- include('../layouts/head.ejs')%>
+    <link rel="stylesheet" href="/CSS/products.css">
+    <link rel="stylesheet" href="/CSS/responsivePage.css">
+</head>
+<body>
+    <%- include('../layouts/side-navBar.ejs') %>
+    <%- include('../layouts/navigation.ejs') %>
+    <section class="main-section">
+        <h1 class="page-title">All Products</h1>
+        <div class="products-container">
+            <% if(products.length > 0) { %>
+                <div class="products-grid">
+                    <% products.forEach(product => { %>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="/<%= product.imageUrl %>" alt="<%= product.name %>" class="product-img">
+                            </div>
+                            <div class="product-details">
+                                <h3 class="product-name"><%= product.name %></h3>
+                                <p class="product-price">₹<%= product.price %></p>
+                                <p class="product-description"><%= product.description %></p>
+                            </div>
+                            <div class="product-actions">
+                                <form action="/products/<%= product._id %>" method="get">
+                                    <button class="btn btn-secondary">Details</Details></button>
+                                </form>
+                                <%- include('../layouts/add-to-cart.ejs',{product : product}) %>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <p class="products-message">No products available. Add some products to see them here!</p>
+            <% } %>
+        </div>
+        <%- include('../layouts/pagination.ejs',{currentPage : currentPage, nextPage : nextPage, previousPage:previousPage,hasNextPage:hasNextPage,hasPreviousPage:hasPreviousPage}) %>
+    </section>
+<%- include('../layouts/end.ejs') %>
